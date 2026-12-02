@@ -1,6 +1,7 @@
 /* Tempered Tees, Preview Showing: settings and works (Claude, 2026-11-22).
    This file fills the page's data before the Daybook script starts. It reads nothing from Shopify's admin.
-   SETTINGS: change only the values between the quotes. */
+   SETTINGS: change only the values between the quotes.
+   Release 2026-12-03 (Claude): no "each day", no Never-AI line, no "Enough requests" line in the House text; Privacy link = privacy.html. */
 (function () {
   'use strict';
   var SET = {
@@ -16,7 +17,7 @@
     FOUNDING_LINE: '',
     // The House: headline and text (Paul's own words from the Shopify theme, Nov 22).
     HOUSE_HEADLINE: 'Art by people. Worn by people.',
-    HOUSE_TEXT: "Tempered Tees shows one artist's work each day. Every work is made by a person, never by AI. On its day, you can acquire it on a shirt. After that, it moves to The Archive. Enough requests can bring it back for a Return Showing.",
+    HOUSE_TEXT: "Every work gets its own spotlight. On its day, you can acquire it on a shirt. Then it joins The Archive.",
     // The line on the Tomorrow page.
     TOMORROW_LINE: 'Tomorrow, the next preview work comes out from under cover.',
     // Where the art pictures come from. The store's own files on Shopify's file server (public addresses).
@@ -141,7 +142,7 @@
 
   el.textContent = JSON.stringify({
     today: today, work: work, archive: archive, more: false,
-    cfg: { cart: 0, cartUrl: '', home: base || './', view: '', register: '', submit: SET.SUBMIT_URL, login: '', privacy: '', terms: '', shipping: '',
+    cfg: { cart: 0, cartUrl: '', home: base || './', view: '', register: '', submit: SET.SUBMIT_URL, login: '', privacy: base + 'privacy.html', terms: '', shipping: '',
       contact: SET.CONTACT_URL, aboutHead: SET.HOUSE_HEADLINE, aboutBody: SET.HOUSE_TEXT, tomorrow: SET.TOMORROW_LINE, tmArtist: '', tmAbout: '', tmLink: '',
       fit: '', chart: '', delivery: '', refund: '', mark: base + 'preview/tt-daybook-mark.jpg', regLive: false, notify: '', lotClose: false, threshold: 10, top: [],
       signup: SET.SIGNUP_URL, founding: SET.FOUNDING_LINE }

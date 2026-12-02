@@ -1,4 +1,4 @@
-/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22). Look only: no cart, no checkout, no request saving.
+/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22; wording fix 2026-11-29: no fixed request number in public, Paul Nov 26; release 2026-12-03: no "each day", privacy link under the signup). Look only: no cart, no checkout, no request saving.
    Made from tt-daybook.js 1.5.1 by build_preview.py (exact-text changes). The page's data comes from preview-settings.js. */
 (function () {
   'use strict';
@@ -207,12 +207,12 @@
       return '<button type="button" class="ttd-gold' + (off ? '' : ' ttd-sheen') + '" data-req="' + esc(w.h) + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
     }
     function reqBar(w) { return '<div class="ttd-reqc"><p class="ttd-p">Requests open with the first works.</p></div><button type="button" class="ttd-gold ttd-sheen" data-acquire="' + esc(w.h) + '">Opens soon</button>'; }
-    function archiveBody(w) { return reqBar(w) + '<p class="ttd-fine">' + thrWord(true) + ' requests give a work a return date.</p>'; }
+    function archiveBody(w) { return reqBar(w) + '<p class="ttd-fine">' + 'Enough requests can give a work a return date.</p>'; }
     function archivePage(w, cap) {
       return '<p class="ttd-cap ttd-cap-top">' + esc(cap) + '</p><div class="ttd-frame' + (w.img ? '' : ' is-empty') + '">' + art(w) + '</div>' +
         '<div class="ttd-col ttd-label"><p class="ttd-cap ttd-cap-col">' + esc(cap) + '</p><h2 class="ttd-title">' + esc(w.t) + '</h2>' + byline(w) +
         (cfg.lotClose ? '<p class="ttd-res">Lot closed</p> ' : '') + '<p class="ttd-res">Preview · In reserve</p><div data-badge="' + esc(w.h) + '">' + badge(w) + '</div>' +
-        '<p class="ttd-fine">View only. ' + thrWord(true) + ' requests give it a return date.</p>' + notifyHtml(w) + '</div>' +
+        '<p class="ttd-fine">View only. ' + 'Enough requests can give it a return date.</p>' + notifyHtml(w) + '</div>' +
         artistCard(w) +
         '<div class="ttd-buy ttd-reqbar" data-count="' + esc(w.h) + '" data-mode="bar">' + reqBar(w) + '</div>';
     }
@@ -469,10 +469,10 @@
         '<p class="ttd-big">' + esc(cfg.aboutHead || 'One day only. Back by request.') + '</p>' +
         (cfg.aboutBody ? '<p class="ttd-meta" style="max-width:60ch;white-space:pre-line">' + esc(cfg.aboutBody) + '</p>' : '') +
         '<div class="ttd-block"><p class="ttd-cap">How a day works</p>' + steps([
-          'One artist\'s work at a time, on show for one day: 12:00 AM to 11:59 PM Central.',
+          'Every work gets its own spotlight day: 12:00 AM to 11:59 PM Central.',
           'On its day, you can acquire the work on a shirt.',
           'When the day ends, the work moves to The Archive. View only, no price.',
-          thrWord(true) + ' requests give a work a return date, for a Return Showing.']) + '</div>' +
+          'Enough requests can give a work a return date, for a Return Showing.']) + '</div>' +
         '<div class="ttd-block"><p class="ttd-cap">Printing</p><p class="ttd-p">Printed to order on a heavy cotton tee, in Black, Royal and Ash.</p></div>' +
         '<div class="ttd-block"><p class="ttd-cap">This preview</p><p class="ttd-p">Nothing is for sale yet. The works shown are public-domain art from museum collections. They stand in until the first artists\' works open.</p></div>' +
         signupForm('ttd-kit-email', 'First works coming soon.') +
@@ -585,11 +585,11 @@
       var noLogin = !cfg.login;
       var back = LIVE && cfg.notify ? [
           'Buyers in The Archive can request a Return Showing of your work. They can also ask for an email when it comes back.',
-          thrWord(true) + ' requests give your work a return date. Everyone who asked gets an email right away.',
+          'Enough requests can give your work a return date. Everyone who asked gets an email right away.',
           'They get one more email the day before your Return Showing.',
           'Your work sells again for one more day, 12:00 AM to 11:59 PM Central.']
         : ['Buyers in The Archive can request a Return Showing of your work.',
-          thrWord(true) + ' requests give your work a return date.',
+          'Enough requests can give your work a return date.',
           'Your work sells again for one more day, 12:00 AM to 11:59 PM Central.'];
       var top = (cfg.top || []).filter(Boolean).slice(0, 6);
       $('.ttd-sheet[data-sheet="artists"]').innerHTML = head('Artists') +
@@ -604,7 +604,7 @@
           'Submit your art on our form.',
           'We review every submission by hand.',
           'Approved work gets its own day on display, 12:00 AM to 11:59 PM Central.',
-          'Then it joins The Archive. ' + thrWord(true) + ' requests give it a return date.']) + '</div>' +
+          'Then it joins The Archive. ' + 'Enough requests can give it a return date.']) + '</div>' +
         '<div class="ttd-block"><p class="ttd-cap">When buyers ask for it back</p>' + steps(back) + '</div>' +
         artistRow() +
         (top.length ? '<div class="ttd-block ttd-top"><p class="ttd-cap">Top-selling artists</p><div class="ttd-controls">' + top.map(function (n) {
@@ -693,7 +693,7 @@
       return '<form class="ttd-block ttd-kit"' + (u ? ' action="' + esc(u) + '" method="post" target="_blank"' : ' data-nosend') + '><p class="ttd-cap">' + cap + '</p>' +
         '<div class="ttd-kit-row"><label class="ttd-sr" for="' + id + '">Email</label><input id="' + id + '" type="email" name="email_address" required autocomplete="email" placeholder="Your email">' +
         '<button type="submit" class="ttd-ghost"' + (u ? '' : ' disabled') + '>Tell me when the first work opens</button></div>' +
-        '<p class="ttd-fine">' + (u ? 'We\'ll only email you about the launch. Unsubscribe anytime.' : 'Signup opens soon.') + '</p></form>';
+        '<p class="ttd-fine">' + (u ? 'We\'ll only email you about the launch. Unsubscribe anytime. ' + door('privacy', 'Privacy') : 'Signup opens soon.') + '</p></form>';
     }
     function renderPick() {
       var w = st.pw || workPage || today;
@@ -703,7 +703,7 @@
         '<div class="ttd-acq-opts"><div class="ttd-acq-head">' + (w ? '<h2 class="ttd-title">' + esc(w.t) + '</h2>' + (w.a ? '<p class="ttd-by"><span>by ' + esc(w.a) + '</span></p>' : '') : '') +
         '<p class="ttd-res">Preview</p></div>' +
         '<p class="ttd-big ttd-pv-big">Nothing is for sale yet.</p>' +
-        '<p class="ttd-p">Tempered Tees opens soon. Each day, one artist\'s work goes on show. On its day, you can acquire it on a shirt.</p>' +
+        '<p class="ttd-p">Tempered Tees opens soon. Every work gets its own spotlight. On its day, you can acquire it on a shirt.</p>' +
         '<p class="ttd-p">This work is public-domain art. It stands in until the first works open.</p>' +
         signupForm('ttd-pv-email', 'Get the opening email') + '</div></div>';
     }

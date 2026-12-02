@@ -80,3 +80,13 @@ These files are committed and are served with the public site or the moved splas
 | `splash-v7/assets/audio/forge_loop.webm` | 2b676d955b70 | SELF-MADE (code). Same script, libopus 40k re-encode | Original work, Tempered Tees | NON-AI, hashgrep 0 | prov_sources.tsv:20; Asset_Provenance.md:78 |
 | `splash-v7/assets/logo_icon.svg` | 7a76a0c3325c | SELF-MADE (code). Byte-identical to C_icon.svg (same file as favicon.svg) | Original work, Tempered Tees | NON-AI, hashgrep 0 | Asset_Provenance.md:24, :95, :102, :200 |
 
+
+## Release 2026-12-03 (Claude): gold TT icon set and share images
+
+The retired round shirt-and-flames icon is replaced under the same file names (Paul, Dec 1, 7:42 PM: the gold TT is the only logo). Nothing was deleted.
+
+| File | Source | Licence |
+|---|---|---|
+| `favicon.svg` | Byte copy of `preview/favicon.svg`, the gold TT monogram already used as the live tab icon. | Original work, Tempered Tees. |
+| `favicon_32.png`, `apple_touch_180.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | SELF-MADE (code). Rendered by Claude from `preview/favicon.svg` on #0F1114 in headless Chrome. The maskable mark sits inside the safe zone. | Original work, Tempered Tees. |
+| `preview/share-1200x628.png`, `og_share_1200x630.png` | SELF-MADE (code). Rendered by Claude from `preview/favicon.svg` and the self-hosted Cormorant and Hanken Grotesk fonts (OFL files in `preview/fonts/`). Text: "Tempered Tees", "Wearable art by real artists", "Opening soon". | Original work, Tempered Tees. |
