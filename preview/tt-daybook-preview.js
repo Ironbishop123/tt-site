@@ -1,4 +1,4 @@
-/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22; wording fix 2026-11-29: no fixed request number in public, Paul Nov 26; release 2026-12-03: no "each day", privacy link under the signup). Look only: no cart, no checkout, no request saving.
+/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22; wording fix 2026-11-29: no fixed request number in public, Paul Nov 26; release 2026-12-03: no "each day", privacy link under the signup; L-104 2026-12-03: the retired one-day House line is gone (D-46), a "Get the opening email" line on Today opens the Kit form). Look only: no cart, no checkout, no request saving.
    Made from tt-daybook.js 1.5.1 by build_preview.py (exact-text changes). The page's data comes from preview-settings.js. */
 (function () {
   'use strict';
@@ -250,8 +250,9 @@
       return '<p class="ttd-cap ttd-cap-top">' + cap + '</p><div class="ttd-frame' + (w.img ? '' : ' is-empty') + '">' + art(w) +
         (seen || REDUCED ? '' : '<div class="ttd-cloth" data-unveil aria-hidden="true"></div>') + '</div>' +
         '<div class="ttd-col ttd-label"><p class="ttd-cap ttd-cap-col">' + cap + '</p><h1 class="ttd-title">' + esc(w.t) + '</h1>' + byline(w) +
-        '<p class="ttd-ital">One day only. Back by request.</p><p class="ttd-res ttd-pv-tag">Preview</p>' +
-        '<p class="ttd-fine ttd-pv-note">A preview of Tempered Tees. Public-domain art stands in until the first works open.</p></div>' +
+        '<p class="ttd-res ttd-pv-tag">Preview</p>' +
+        '<p class="ttd-fine ttd-pv-note">A preview of Tempered Tees. Public-domain art stands in until the first works open.</p>' +
+        '<p class="ttd-pv-sign"><button type="button" class="ttd-ghost" data-signup>' + MAIL + '<span>Get the opening email</span></button></p></div>' +
         artistCard(w) + missedHtml('today') +
         '<div class="ttd-buy"><div><p class="ttd-price ttd-pv-price">Not for sale yet</p><p class="ttd-clock" data-clock></p></div>' +
         '<button type="button" class="ttd-gold ttd-sheen" data-acquire="' + esc(w.h) + '">Opens soon</button></div>';
@@ -466,12 +467,12 @@
     }
     function renderHouse() {
       $('.ttd-sheet[data-sheet="house"]').innerHTML = head('The House') +
-        '<p class="ttd-big">' + esc(cfg.aboutHead || 'One day only. Back by request.') + '</p>' +
+        '<p class="ttd-big">' + esc(cfg.aboutHead || 'Wearable art by real artists.') + '</p>' +
         (cfg.aboutBody ? '<p class="ttd-meta" style="max-width:60ch;white-space:pre-line">' + esc(cfg.aboutBody) + '</p>' : '') +
         '<div class="ttd-block"><p class="ttd-cap">How a day works</p>' + steps([
           'Every work gets its own spotlight day: 12:00 AM to 11:59 PM Central.',
           'On its day, you can acquire the work on a shirt.',
-          'When the day ends, the work moves to The Archive. View only, no price.',
+          'Then it joins The Archive.',
           'Enough requests can give a work a return date, for a Return Showing.']) + '</div>' +
         '<div class="ttd-block"><p class="ttd-cap">Printing</p><p class="ttd-p">Printed to order on a heavy cotton tee, in Black, Royal and Ash.</p></div>' +
         '<div class="ttd-block"><p class="ttd-cap">This preview</p><p class="ttd-p">Nothing is for sale yet. The works shown are public-domain art from museum collections. They stand in until the first artists\' works open.</p></div>' +
@@ -861,7 +862,7 @@
 
     // ---- events ----
     root.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-day],[data-tab],[data-close-sheet],[data-sort],[data-more],[data-work],[data-req],[data-acquire],[data-close-pick],[data-c],[data-s],[data-add],[data-chart],[data-pol],[data-pol-back],[data-checkout],[data-login],[data-by],[data-reset],[data-close-work],[data-filt],[data-open],[data-open-cart],[data-line]');
+      var t = e.target.closest('[data-day],[data-tab],[data-close-sheet],[data-sort],[data-more],[data-work],[data-req],[data-acquire],[data-close-pick],[data-c],[data-s],[data-add],[data-chart],[data-pol],[data-pol-back],[data-checkout],[data-login],[data-by],[data-reset],[data-close-work],[data-filt],[data-open],[data-open-cart],[data-line],[data-signup]');
       if (!t || !root.contains(t)) return;
       if (t.dataset.day != null) return goDay(+t.dataset.day);
       // 1.5.1: a policy link on the Acquire page opens the policy in place. A new-tab click stays a plain link.
@@ -905,6 +906,8 @@
         return sendReq(h, t);
       }
       if (t.hasAttribute('data-acquire')) { openPick(t); return step(); }
+      // L-104: the Today line opens the same page as the header mail button and moves to its email box.
+      if (t.hasAttribute('data-signup')) { openPick(t); var em = pick.querySelector('#ttd-pv-email'); if (em) { em.focus({ preventScroll: true }); setTimeout(function () { em.scrollIntoView({ block: 'center' }); }, 60); } return step(); }
       if (t.hasAttribute('data-close-pick')) { closePick(); return step(); }
       if (t.dataset.c != null) { st.sel.c = t.dataset.c; var cur = chosen(); if (st.sel.s && (!cur || !cur.ok)) st.sel.s = null; renderPick(); var c = pick.querySelector('[data-c][aria-pressed="true"]'); if (c) c.focus(); return; }
       if (t.dataset.s != null) { st.sel.s = t.dataset.s; renderPick(); var s = pick.querySelector('[data-add]'); if (s) s.focus(); return; }

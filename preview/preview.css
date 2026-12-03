@@ -11,3 +11,5 @@ html, body { margin: 0; background: #0d0c0b; }
 /* a short screen (a phone on its side): the cap above the title already says Preview, so the tag and the note step aside and the button stays on screen */
 @media (max-height: 520px) { .ttd-pv-tag, .ttd-pv-note { display: none; } }
 @media (min-width: 900px) { .ttd-pv-art img { max-height: calc(100dvh - var(--head-h) * 2 - 68px); } }
+/* L-104 (2026-12-03): the Today line that opens the Kit form */
+.ttd-pv-sign { margin: 14px 0 0; }
