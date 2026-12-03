@@ -6,6 +6,8 @@ SELF-MADE means code we wrote, or Paul's own camera photo. Licence for self-made
 
 ## Shipped in v8.0 (the deploy folder)
 
+> **Status note (L-68):** history only. The `v8.0/` folder was removed from the repository (commit 9e051ba). The `site/` files in the Creative table were never committed.
+
 | File | Source | Licence |
 |---|---|---|
 | `v8.0/assets/logo/L2_badge.svg` | SELF-MADE. Code-drawn from C_icon.svg, non-AI. Source: research/tee/Asset_Provenance.md. | Original work, Tempered Tees. |
@@ -59,6 +61,8 @@ The repository root is now the deployed v8 homepage (`index.html`, with `coming-
 
 ## Public root and splash-v7
 
+> **Status note (L-68):** this table is history. The root icon files and `og_share_1200x630.png` described here held the retired round shirt-and-flames icon (C_icon). They were replaced under the same names on Dec 3, 2026; see "Release 2026-12-03" below. The `splash-v7/` files are no longer in the repository.
+
 These files are committed and are served with the public site or the moved splash. Coming soon uses the hero tee files already in this table. It adds no new image, font, or audio file.
 
 | File | sha256 (12) | Who / how | Licence | AI | Evidence |
@@ -90,3 +94,20 @@ The retired round shirt-and-flames icon is replaced under the same file names (P
 | `favicon.svg` | Byte copy of `preview/favicon.svg`, the gold TT monogram already used as the live tab icon. | Original work, Tempered Tees. |
 | `favicon_32.png`, `apple_touch_180.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | SELF-MADE (code). Rendered by Claude from `preview/favicon.svg` on #0F1114 in headless Chrome. The maskable mark sits inside the safe zone. | Original work, Tempered Tees. |
 | `preview/share-1200x628.png`, `og_share_1200x630.png` | SELF-MADE (code). Rendered by Claude from `preview/favicon.svg` and the self-hosted Cormorant and Hanken Grotesk fonts (OFL files in `preview/fonts/`). Text: "Tempered Tees", "Wearable art by real artists", "Opening soon". | Original work, Tempered Tees. |
+
+## Current media files (L-68 records check)
+
+This is every image, icon and font file in the repository after the Dec 3, 2026 release. Rows marked **OPEN** still need a source on record. Arthur holds the team's records.
+
+| File | sha256 (12) | Source | Licence | Status |
+|---|---|---|---|---|
+| `favicon.svg` and the five root PNG icons | see release table | Gold TT set, Dec 3, 2026 (table above) | Original work, Tempered Tees | Current |
+| `og_share_1200x630.png`, `preview/share-1200x628.png` | see release table | Rendered by Claude, Dec 3, 2026 (table above) | Original work, Tempered Tees | Current |
+| `preview/favicon.svg` | 9741361fc34d | SELF-MADE (code) by Creative, Nov 4, 2026 (monogram v2.2): hand-typed SVG paths built with Python 3, fontTools, Pillow and Chrome (`build_monogram.py`). Same bytes as the box file `research/tee/logo/v2_monogram/icon_gold_transparent.svg`; record `v2_monogram/PROV.md` (Arthur, Dec 1). | Original work, Tempered Tees | Current. NON-AI (code-drawn). |
+| `Tempered Tees Desk\Logo.png` (not in this repo; listed for the record) | 2a16c00d (sha256 prefix) | Tempered Tees (in-house). Made by Creative, Nov 4, 2026; Paul approved the set Nov 4. The full record is kept privately by Arthur. | Tempered Tees | Current master logo. |
+| `preview/tt-daybook-mark.jpg` | 7b96319bb9f2 | The Daybook mark (160x160 JPEG). In tt-site since the Nov 22, 2026 Preview Showing (from `From Claude\2026-11-22\Preview_Showing\`). A different file of the same size, `For Arthur\tt-daybook-mark.jpg` (22defe6f, Nov 18), was staged for the submit header. Why the two differ is not on record. | Original work, Tempered Tees | **OPEN:** maker and tools not on record (Arthur, Dec 1) |
+| `preview/fonts/tt-daybook-cormorant-500.woff2`, `-500i.woff2` | — | Cormorant, self-hosted subset. Licence file beside it: `tt-daybook-cormorant-OFL.txt`. | SIL Open Font License 1.1 | Current |
+| `preview/fonts/tt-daybook-hanken-400.woff2`, `-600.woff2` | — | Hanken Grotesk, self-hosted subset. Licence file beside it: `tt-daybook-hanken-OFL.txt`. | SIL Open Font License 1.1 | Current |
+| `docs/tools/test_inkscape_style.svg` | 4a8ce6ec64c0 | Test input for `svg_sanitize.mjs`, made by Forge, Oct 24, 2026 (foundation-spec v0.6.3). Not shown on any page. | Original work, Tempered Tees | Current (test file) |
+| `docs/tools/test_external_url.svg` | c72236fbe974 | Test input for `docs/tools/test_sanitize.mjs`. First in the repo at commit 9e051ba (Nov 22, 2026). Not shown on any page. | — | **OPEN:** maker not on record. Keep or remove is Paul's L-08 call on `docs/`. |
+| `_demo/` placeholders | — | Forge placeholders (Demo table above) | Original work, Tempered Tees | Current, not public (L-08 asks Paul about `_demo`) |
