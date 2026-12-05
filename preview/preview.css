@@ -13,3 +13,7 @@ html, body { margin: 0; background: #0d0c0b; }
 @media (min-width: 900px) { .ttd-pv-art img { max-height: calc(100dvh - var(--head-h) * 2 - 68px); } }
 /* L-104 (2026-12-03): the Today line that opens the Kit form */
 .ttd-pv-sign { margin: 14px 0 0; }
+
+/* site fix v0.4 (2026-12-04): the optional weekly box under the signup */
+.ttd-kit-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.ttd-kit-opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--gold); }

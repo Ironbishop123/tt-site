@@ -1,6 +1,7 @@
 /* Tempered Tees, Preview Showing: settings and works (Claude, 2026-11-22).
    This file fills the page's data before the Daybook script starts. It reads nothing from Shopify's admin.
    SETTINGS: change only the values between the quotes.
+   Site fix v0.4 2026-12-04 (Claude): WEEKLY_TAG_ID for the optional weekly box (blank = hidden).
    Release 2026-12-03 (Claude): no "each day", no Never-AI line, no "Enough requests" line in the House text; Privacy link = privacy.html. */
 (function () {
   'use strict';
@@ -8,6 +9,9 @@
     // Where the signup form sends an email address. This is the Kit form the old page at temperedtees.com already uses
     // (Arthur, Nov 22: "use the existing Kit free plan"). Blank ('') = the form shows and sends nothing.
     SIGNUP_URL: 'https://app.kit.com/forms/10117707/subscriptions',
+    // The optional weekly box under the signup (Paul's consent yes, Dec 4, 2026). Put the Kit tag ID for "weekly-works" here,
+    // after Paul's Kit test shows Kit records it. Blank ('') = the box stays hidden, and the form sends the email address only.
+    WEEKLY_TAG_ID: '',
     // The artist submit site.
     SUBMIT_URL: 'https://submit.temperedtees.com',
     // The Contact link.
@@ -145,7 +149,7 @@
     cfg: { cart: 0, cartUrl: '', home: base || './', view: '', register: '', submit: SET.SUBMIT_URL, login: '', privacy: base + 'privacy.html', terms: '', shipping: '',
       contact: SET.CONTACT_URL, aboutHead: SET.HOUSE_HEADLINE, aboutBody: SET.HOUSE_TEXT, tomorrow: SET.TOMORROW_LINE, tmArtist: '', tmAbout: '', tmLink: '',
       fit: '', chart: '', delivery: '', refund: '', mark: base + 'preview/tt-daybook-mark.jpg', regLive: false, notify: '', lotClose: false, threshold: 10, top: [],
-      signup: SET.SIGNUP_URL, founding: SET.FOUNDING_LINE }
+      signup: SET.SIGNUP_URL, weeklyTag: SET.WEEKLY_TAG_ID, founding: SET.FOUNDING_LINE }
   });
   // the page title on a work page
   if (work) { try { document.title = work.t + ' by ' + work.a + ' (preview) | Tempered Tees'; } catch (e) {} }

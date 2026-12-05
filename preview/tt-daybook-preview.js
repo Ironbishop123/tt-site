@@ -1,4 +1,4 @@
-/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22; wording fix 2026-11-29: no fixed request number in public, Paul Nov 26; release 2026-12-03: no "each day", privacy link under the signup; L-104 2026-12-03: the retired one-day House line is gone (D-46), a "Get the opening email" line on Today opens the Kit form). Look only: no cart, no checkout, no request saving.
+/* Tempered Tees, The Daybook 1.5.1, PREVIEW SHOWING build (Claude, 2026-11-22; site fix v0.4 2026-12-04: signup fine print "We'll email you when we open." and the optional weekly box, shown only when WEEKLY_TAG_ID is set; wording fix 2026-11-29: no fixed request number in public, Paul Nov 26; release 2026-12-03: no "each day", privacy link under the signup; L-104 2026-12-03: the retired one-day House line is gone (D-46), a "Get the opening email" line on Today opens the Kit form). Look only: no cart, no checkout, no request saving.
    Made from tt-daybook.js 1.5.1 by build_preview.py (exact-text changes). The page's data comes from preview-settings.js. */
 (function () {
   'use strict';
@@ -694,7 +694,8 @@
       return '<form class="ttd-block ttd-kit"' + (u ? ' action="' + esc(u) + '" method="post" target="_blank"' : ' data-nosend') + '><p class="ttd-cap">' + cap + '</p>' +
         '<div class="ttd-kit-row"><label class="ttd-sr" for="' + id + '">Email</label><input id="' + id + '" type="email" name="email_address" required autocomplete="email" placeholder="Your email">' +
         '<button type="submit" class="ttd-ghost"' + (u ? '' : ' disabled') + '>Tell me when the first work opens</button></div>' +
-        '<p class="ttd-fine">' + (u ? 'We\'ll only email you about the launch. Unsubscribe anytime. ' + door('privacy', 'Privacy') : 'Signup opens soon.') + '</p></form>';
+        (u && cfg.weeklyTag ? '<label class="ttd-kit-opt"><input type="checkbox" name="tags[]" value="' + esc(cfg.weeklyTag) + '"><span>Also send me new works, about once a week.</span></label>' : '') +
+        '<p class="ttd-fine">' + (u ? 'We\'ll email you when we open. Unsubscribe anytime. ' + door('privacy', 'Privacy') : 'Signup opens soon.') + '</p></form>';
     }
     function renderPick() {
       var w = st.pw || workPage || today;
