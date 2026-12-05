@@ -1,6 +1,8 @@
 /* Tempered Tees, Preview Showing: settings and works (Claude, 2026-11-22).
    This file fills the page's data before the Daybook script starts. It reads nothing from Shopify's admin.
    SETTINGS: change only the values between the quotes.
+   Site fix v0.5 2026-12-04 (Claude): WEEKLY_TAG_ID = Kit tag weekly-works (26896498; Kit test 2b PASS). The weekly box now shows.
+   Site fix v0.5 r2 2026-12-04 (Claude): the box shows only when WEEKLY_TAG_ID is all digits (Gatekeeper SHOULD 3).
    Site fix v0.4 2026-12-04 (Claude): WEEKLY_TAG_ID for the optional weekly box (blank = hidden).
    Release 2026-12-03 (Claude): no "each day", no Never-AI line, no "Enough requests" line in the House text; Privacy link = privacy.html. */
 (function () {
@@ -11,7 +13,7 @@
     SIGNUP_URL: 'https://app.kit.com/forms/10117707/subscriptions',
     // The optional weekly box under the signup (Paul's consent yes, Dec 4, 2026). Put the Kit tag ID for "weekly-works" here,
     // after Paul's Kit test shows Kit records it. Blank ('') = the box stays hidden, and the form sends the email address only.
-    WEEKLY_TAG_ID: '',
+    WEEKLY_TAG_ID: '26896498',
     // The artist submit site.
     SUBMIT_URL: 'https://submit.temperedtees.com',
     // The Contact link.
@@ -149,7 +151,7 @@
     cfg: { cart: 0, cartUrl: '', home: base || './', view: '', register: '', submit: SET.SUBMIT_URL, login: '', privacy: base + 'privacy.html', terms: '', shipping: '',
       contact: SET.CONTACT_URL, aboutHead: SET.HOUSE_HEADLINE, aboutBody: SET.HOUSE_TEXT, tomorrow: SET.TOMORROW_LINE, tmArtist: '', tmAbout: '', tmLink: '',
       fit: '', chart: '', delivery: '', refund: '', mark: base + 'preview/tt-daybook-mark.jpg', regLive: false, notify: '', lotClose: false, threshold: 10, top: [],
-      signup: SET.SIGNUP_URL, weeklyTag: SET.WEEKLY_TAG_ID, founding: SET.FOUNDING_LINE }
+      signup: SET.SIGNUP_URL, weeklyTag: (/^\d+$/.test(SET.WEEKLY_TAG_ID) ? SET.WEEKLY_TAG_ID : ''), founding: SET.FOUNDING_LINE }
   });
   // the page title on a work page
   if (work) { try { document.title = work.t + ' by ' + work.a + ' (preview) | Tempered Tees'; } catch (e) {} }
