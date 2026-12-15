@@ -150,7 +150,7 @@
     today: today, work: work, archive: archive, more: false,
     cfg: { cart: 0, cartUrl: '', home: base || './', view: '', register: '', submit: SET.SUBMIT_URL, login: '', privacy: base + 'privacy.html', terms: '', shipping: '',
       contact: SET.CONTACT_URL, aboutHead: SET.HOUSE_HEADLINE, aboutBody: SET.HOUSE_TEXT, tomorrow: SET.TOMORROW_LINE, tmArtist: '', tmAbout: '', tmLink: '',
-      fit: '', chart: '', delivery: '', refund: '', mark: base + 'preview/tt-daybook-mark.jpg', regLive: false, notify: '', lotClose: false, threshold: 10, top: [],
+      fit: '', chart: '', delivery: '', refund: '', mark: base + 'preview/tt-daybook-mark.png', regLive: false, notify: '', lotClose: false, threshold: 10, top: [],
       signup: SET.SIGNUP_URL, weeklyTag: (/^\d+$/.test(SET.WEEKLY_TAG_ID) ? SET.WEEKLY_TAG_ID : ''), founding: SET.FOUNDING_LINE }
   });
   // the page title on a work page

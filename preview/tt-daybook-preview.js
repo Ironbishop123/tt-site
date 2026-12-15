@@ -185,13 +185,13 @@
         '<div class="ttd-col ttd-label"><p class="ttd-cap ttd-cap-col">Tomorrow</p>' + (cfg.tomorrow ? '<p class="ttd-ital">' + esc(cfg.tomorrow) + '</p>' : '');
       if (!tmArtist) return h + '</div>';
       return h + '</div>' +
-        '<div class="ttd-col ttd-artist ttd-tm-artist"><p class="ttd-cap">Tomorrow\'s artist</p><h3>' + nameHtml(tmArtist) + '</h3>' +
+        '<div class="ttd-col ttd-artist ttd-tm-artist"><p class="ttd-cap">Tomorrow\'s artist</p><h2 class="ttd-an">' + nameHtml(tmArtist) + '</h2>' +
         (tmAbout ? '<p class="ttd-meta ttd-statement">' + esc(tmAbout) + '</p>' : '') +
         (tmLink ? '<p class="ttd-tm-more"><a href="' + esc(tmLink) + '" target="_blank" rel="noopener noreferrer">See more from this artist<span class="ttd-tm-vh"> (opens a new tab)</span></a></p>' : '') + '</div>';
     }
     function artistCard(w) {
       if (!w.a && !w.s) return '';
-      return '<div class="ttd-col ttd-artist"><p class="ttd-cap">The artist</p>' + (w.a ? '<h3>' + nameHtml(w.a) + '</h3>' : '') + (w.s ? '<p class="ttd-meta ttd-statement">' + esc(w.s) + '</p>' : '') + '</div>';
+      return '<div class="ttd-col ttd-artist"><p class="ttd-cap">The artist</p>' + (w.a ? '<h2 class="ttd-an">' + nameHtml(w.a) + '</h2>' : '') + (w.s ? '<p class="ttd-meta ttd-statement">' + esc(w.s) + '</p>' : '') + '</div>';
     }
     function segs(w) {
       var n = countOf(w), h = '<div class="ttd-segs" role="img" aria-label="' + n + ' of ' + THR + ' requests">';

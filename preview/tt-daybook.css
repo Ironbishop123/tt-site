@@ -30,7 +30,7 @@
 /* header */
 .ttd-head { position: relative; z-index: 2; flex: none; height: var(--head-h); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .ttd-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
-.ttd-brand img { width: 34px; height: 34px; mix-blend-mode: screen; }
+.ttd-brand img { width: 34px; height: 34px; }
 .ttd-brand span { font-family: var(--serif); font-weight: 500; font-size: 15px; letter-spacing: 0.2em; color: var(--gold2); white-space: nowrap; }
 .ttd-head-r { display: flex; gap: 6px; }
 .ttd-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 2px; background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -40,7 +40,7 @@
 
 /* day strip */
 .ttd-strip { position: relative; z-index: 2; flex: none; height: var(--strip-h); display: flex; align-items: center; gap: 2px; padding: 0 6px; border-bottom: 1px solid var(--line); }
-.ttd-day { flex: 1; min-width: 0; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: color 0.5s ease, border-color 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ttd-day { flex: 1; min-width: 0; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: color 0.5s ease, border-color 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ttd-day[aria-current="true"] { color: var(--gold2); border-bottom-color: var(--gold); }
 .ttd-cal { flex: none; width: 44px; height: 44px; padding: 0; color: var(--gold); }
 
@@ -52,7 +52,7 @@
 .ttd-page.has-buy .ttd-scroll { padding-bottom: 0; }
 .ttd-col { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
 .ttd-soon { margin: auto; }
-.ttd-cap { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.ttd-cap { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
 .ttd-cap-top { text-align: center; }
 .ttd-cap-col { display: none; }
 .ttd-frame { position: relative; align-self: center; margin: 6px 0 12px; padding: 9px; background: #1a1816; border: 1px solid #3d362c; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(201, 163, 90, 0.12); overflow: hidden; line-height: 0; }
@@ -71,8 +71,8 @@
 .ttd-name { display: inline; margin: 0; padding: 0; border: 0; background: none; color: var(--gold2); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-color: rgba(201, 163, 90, 0.45); text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-color 0.3s ease, color 0.3s ease; }
 .ttd-name:hover { color: #f0d9a6; text-decoration-color: var(--gold2); }
-.ttd-artist h3 .ttd-name { color: var(--ink); text-decoration-color: rgba(239, 233, 223, 0.3); }
-.ttd-artist h3 .ttd-name:hover { color: var(--gold2); text-decoration-color: var(--gold2); }
+.ttd-artist .ttd-an .ttd-name { color: var(--ink); text-decoration-color: rgba(239, 233, 223, 0.3); }
+.ttd-artist .ttd-an .ttd-name:hover { color: var(--gold2); text-decoration-color: var(--gold2); }
 .ttd-statement { font-size: 15px; line-height: 1.5; color: #c9c1b4; }
 /* The House and Artists: short blocks with a caption */
 .ttd-block { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 640px; }
@@ -90,7 +90,7 @@
 .ttd-ital { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.3; color: #d8cfbf; }
 .ttd-p { margin: 0; color: var(--ink); }
 .ttd-artist { border-top: 1px solid var(--line); margin-top: 14px; padding: 18px 0 20px; }
-.ttd-artist h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.1; }
+.ttd-artist .ttd-an { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.1; }
 /* the buy bar stays at the bottom of the screen while the page scrolls under it */
 .ttd-buy { position: sticky; bottom: 0; z-index: 1; align-self: stretch; margin: auto -24px 0; min-height: var(--buy-h); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg); border-top: 1px solid #3d362c; }
 .ttd-price { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1; }
@@ -116,7 +116,7 @@
 
 /* bottom tabs (phone) */
 .ttd-tabs { position: relative; z-index: 4; flex: none; height: calc(var(--tabs-h) + env(safe-area-inset-bottom)); display: flex; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
-.ttd-tab { flex: 1; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.ttd-tab { flex: 1; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
 .ttd a.ttd-tab { color: var(--ink); }
 .ttd-tab[aria-current="true"], .ttd a.ttd-tab[aria-current="true"] { color: var(--gold); }
 
@@ -132,7 +132,7 @@
 .ttd-chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 22px; background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
 .ttd-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #14110c; }
 .ttd-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ttd-selects label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.ttd-selects label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .ttd-reset { align-self: end; }
 .ttd-ghost[disabled] { color: var(--muted); cursor: default; border-color: var(--line); }
 .ttd-strip .ttd-x { margin-left: auto; }
@@ -145,7 +145,7 @@
 .ttd-bar { display: block; height: 3px; background: var(--line); }
 .ttd-bar b { display: block; height: 3px; background: var(--gold); transition: width 0.5s ease; }
 .ttd-tile .ttd-tt { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ttd-tile .ttd-tc { font-size: 11px; color: var(--muted); }
+.ttd-tile .ttd-tc { font-size: 12px; color: var(--muted); }
 .ttd-more { align-self: center; }
 .ttd-foot { border-top: 1px solid var(--line); margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
 .ttd-foot p { margin: 0; color: var(--muted); font-size: 13px; }
@@ -185,13 +185,14 @@
   .ttd-buy .ttd-gold { min-height: 44px; padding: 0 14px; }
   .ttd-title { font-size: 28px; }
   .ttd-by { font-size: 19px; }
-  .ttd-artist h3 { font-size: 22px; }
+  .ttd-artist .ttd-an { font-size: 22px; }
   .ttd-scroll { padding-top: 10px; gap: 6px; }
   .ttd-frame { margin: 4px 0 8px; }
 }
 @media (max-width: 400px) {
   .ttd-strip { padding: 0 4px; gap: 0; }
-  .ttd-day { font-size: 10.5px; letter-spacing: 0; }
+  .ttd-day { font-size: 12px; letter-spacing: -0.01em; padding: 0; }
+  .ttd-tab { letter-spacing: 0.03em; padding: 0; white-space: nowrap; }
   .ttd-reqbar .ttd-gold { padding: 0 10px; letter-spacing: 0.04em; font-size: 12px; }
   .ttd-brand span { font-size: 13px; letter-spacing: 0.16em; }
 }
@@ -223,7 +224,7 @@
   .ttd-cal { height: 36px; }
   .ttd-title { font-size: 24px; }
   .ttd-by { font-size: 18px; }
-  .ttd-artist h3 { font-size: 19px; }
+  .ttd-artist .ttd-an { font-size: 19px; }
   .ttd-statement { font-size: 13px; }
   .ttd-price { font-size: 16px; }
   .ttd-ital { font-size: 16px; margin-top: 2px; }
@@ -266,7 +267,7 @@
   .ttd-label { gap: 10px; }
   .ttd-buy { padding: 22px 0 0; border-top: 0; justify-content: flex-start; gap: 16px 24px; }
   .ttd-artist { padding: 8px 0 8px 28px; gap: 10px; }
-  .ttd-artist h3 { font-size: clamp(29px, 2.6vw, 47px); }
+  .ttd-artist .ttd-an { font-size: clamp(29px, 2.6vw, 47px); }
   .ttd-statement { font-size: 16px; }
   .ttd-title { font-size: clamp(38px, 3.4vw, 62px); }
   .ttd-by { font-size: clamp(22px, 1.9vw, 30px); }
@@ -323,11 +324,11 @@
 .ttd-acq-go .ttd-ghost[disabled] { display: none; }
 
 /* the Coming back badge (item 20) */
-.ttd-badge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 4px 0 0; padding: 4px 10px; border: 1px solid var(--gold); border-radius: 2px; background: rgba(201, 163, 90, 0.14); color: var(--gold2); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
+.ttd-badge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 4px 0 0; padding: 4px 10px; border: 1px solid var(--gold); border-radius: 2px; background: rgba(201, 163, 90, 0.14); color: var(--gold2); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
 .ttd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold2); }
 .ttd-badge { white-space: nowrap; }
-.ttd-mcard .ttd-badge { margin-top: 4px; padding: 2px 7px; font-size: 10px; letter-spacing: 0.06em; }
-.ttd-tile .ttd-badge { margin-top: 2px; padding: 2px 6px; font-size: 9.5px; letter-spacing: 0.06em; }
+.ttd-mcard .ttd-badge { margin-top: 4px; padding: 2px 7px; font-size: 12px; letter-spacing: 0.06em; }
+.ttd-tile .ttd-badge { margin-top: 2px; padding: 2px 6px; font-size: 12px; letter-spacing: 0.06em; }
 
 /* Notify (item 19): its own control under the title card */
 .ttd-notify { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -347,7 +348,7 @@
 .ttd-mcard img, .ttd-mcard .ttd-noimg { display: block; width: 64px; aspect-ratio: 3 / 4; object-fit: contain; background: #1a1816; border: 1px solid #3d362c; transition: border-color 0.3s ease; }
 .ttd-mcard:hover img { border-color: var(--gold); }
 .ttd-mtx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ttd-mdate { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.ttd-mdate { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--gold); }
 .ttd-mcard .ttd-tt { font-family: var(--serif); font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; }
 .ttd-ma { font-size: 12px; color: var(--muted); }
 .ttd-missed-archive { max-width: none; border-top: 0; padding: 0 0 6px; }
@@ -357,7 +358,7 @@
 
 /* The Archive: Show only (item 21). A filter chip carries a tick when on, so it reads apart from the sort chips. */
 .ttd-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
-.ttd-mine-l { margin-right: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.ttd-mine-l { margin-right: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .ttd-filt { display: inline-flex; align-items: center; gap: 6px; }
 .ttd-filt .ttd-chk { display: none; }
 .ttd-chip.ttd-filt[aria-pressed="true"] { background: rgba(201, 163, 90, 0.14); border-color: var(--gold); color: var(--gold2); }
@@ -422,12 +423,12 @@
 /* a return under review: plain words, no badge */
 .ttd-note { display: block; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
 /* the header mark: the photo's dark ground sinks into the page, so no faint square shows around the gold TT */
-.ttd-brand img { filter: contrast(1.3) brightness(0.9); }
+/* Dec 14: the mark is now a PNG with a clear background (contrast baked in), because screen blending has no effect inside the header layer */
 
 /* ===== 1.0.8 ===== */
 /* "In reserve" (Arthur's item 10): a small quiet tag on every work in The Archive. Never "sold". */
-.ttd-res { display: inline-block; align-self: flex-start; margin: 4px 0 0; padding: 2px 6px; border: 1px solid var(--line2); border-radius: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.ttd-tile .ttd-res { margin-top: 2px; font-size: 9.5px; padding: 1px 5px; }
+.ttd-res { display: inline-block; align-self: flex-start; margin: 4px 0 0; padding: 2px 6px; border: 1px solid var(--line2); border-radius: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ttd-tile .ttd-res { margin-top: 2px; font-size: 12px; padding: 1px 5px; }
 .ttd-kit .ttd-fine { margin-top: 8px; }
 
 /* ===== 1.0.9 ===== */
@@ -455,7 +456,7 @@
 .ttd-contact { max-width: 640px; }
 .ttd-form { display: flex; flex-direction: column; gap: 14px; margin: 0; }
 .ttd-form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.ttd-field { display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.ttd-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .ttd-field input, .ttd-field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 2px; background: var(--panel); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.5; }
 .ttd-field textarea { min-height: 150px; resize: vertical; }
 .ttd-form .ttd-gold { align-self: flex-start; min-width: 220px; min-height: 54px; }
@@ -489,7 +490,7 @@
 .ttd-cart .ttd-head { border-bottom-color: var(--gold); }
 .ttd-cart .ttd-nav .ttd-tab { color: var(--ink); }
 .ttd-cart-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
-.ttd-cart-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.ttd-cart-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
 .ttd a.ttd-cart-foot-a, .ttd .ttd-cart-foot a { color: var(--ink); }
 @keyframes ttd-rise { from { transform: translateY(100vh); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { .ttd-cart .ttd-cart-main { animation: ttd-rise 0.7s var(--ease) backwards; } }
@@ -505,7 +506,7 @@
    Its size follows the frame: --tm-w is the covered frame's own width. */
 .ttd-tm-clock { --tm-w: min(calc(var(--art-h) * 0.75), 64vw); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--tm-w) * 0.04); line-height: 1; text-align: center; background: radial-gradient(closest-side, rgba(13, 12, 11, 0.82), rgba(13, 12, 11, 0.4) 72%, rgba(13, 12, 11, 0)); }
 .ttd-tm-clock p { margin: 0; }
-.ttd-tm-k { font-size: clamp(10px, calc(var(--tm-w) * 0.034), 15px); }
+.ttd-tm-k { font-size: clamp(12px, calc(var(--tm-w) * 0.034), 15px); }
 .ttd-tm-digits { font-family: var(--serif); font-weight: 500; font-size: calc(var(--tm-w) * 0.2); color: var(--ink); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
 .ttd-tm-digits span { display: inline-block; min-width: 1.02em; text-align: center; }
 .ttd-tm-digits i { font-style: normal; color: var(--gold); padding: 0 0.03em; transition: opacity 0.3s; }
@@ -513,7 +514,7 @@
 .ttd-tm-beat { position: relative; width: calc(var(--tm-w) * 0.36); height: 1px; background: var(--line2); }
 .ttd-tm-beat::after { content: ""; position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); transition: left 0.9s cubic-bezier(0.45, 0, 0.55, 1); }
 .ttd-tm-clock.is-tock .ttd-tm-beat::after { left: calc(100% - 7px); }
-.ttd-tm-at { font-size: clamp(11px, calc(var(--tm-w) * 0.036), 15px); letter-spacing: 0.08em; color: #c9c1b4; }
+.ttd-tm-at { font-size: clamp(12px, calc(var(--tm-w) * 0.036), 15px); letter-spacing: 0.08em; color: #c9c1b4; }
 .ttd a.ttd-tm-go { color: var(--ink); line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) { .ttd-tm-beat { display: none; } .ttd-tm-clock.is-tock .ttd-tm-digits i { opacity: 1; } }
 .ttd-scroll[tabindex]:focus { outline: none; }
@@ -529,7 +530,7 @@
 .ttd-chart table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--ink); }
 .ttd-chart caption { caption-side: bottom; padding-top: 8px; text-align: left; font-size: 12px; color: var(--muted); }
 .ttd-chart th, .ttd-chart td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
-.ttd-chart thead th { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ttd-chart thead th { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .ttd-chart tr.is-sel th, .ttd-chart tr.is-sel td { color: var(--gold2); border-bottom-color: var(--gold); }
 
 /* ---- 1.5.1: the header stays above the Acquire page, as it does above a sheet (Paul, Nov 21). A policy opens inside the Acquire page. ---- */
